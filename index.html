@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Погода — Weather App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Погода</h1>
+  <p>Узнайте погоду, получите совет что надеть и сравните два города</p>
+</header>
+
+<main>
+  <section class="panel">
+    <form id="searchForm" class="search">
+      <input id="cityInput" type="text" placeholder="Введите город, например Бишкек" autocomplete="off" required>
+      <button type="submit">Найти</button>
+    </form>
+    <div class="history-head">
+      <span>История поиска</span>
+      <button id="clearHistory" class="link" type="button">Очистить</button>
+    </div>
+    <div id="history" class="chips"></div>
+    <p id="error" class="error" hidden></p>
+  </section>
+
+  <section id="result" class="panel" hidden>
+    <div class="hero">
+      <img id="cityPhoto" alt="" hidden>
+      <div class="hero-text">
+        <h2 id="cityName"></h2>
+        <div class="temp"><span id="icon"></span><span id="temp"></span></div>
+        <p id="desc"></p>
+      </div>
+    </div>
+    <ul class="facts">
+      <li>Ощущается как <b id="feels"></b></li>
+      <li>Влажность <b id="hum"></b></li>
+      <li>Ветер <b id="wind"></b></li>
+    </ul>
+    <h3>Совет на сегодня</h3>
+    <ul id="advice" class="advice"></ul>
+    <h3>Прогноз на 5 дней</h3>
+    <div id="forecast" class="forecast"></div>
+  </section>
+
+  <section class="panel">
+    <h3>Сравнение двух городов</h3>
+    <form id="compareForm" class="compare-form">
+      <input id="cityA" type="text" placeholder="Первый город" required>
+      <input id="cityB" type="text" placeholder="Второй город" required>
+      <button type="submit">Сравнить</button>
+    </form>
+    <p id="compareError" class="error" hidden></p>
+    <div id="compareResult" hidden>
+      <div class="compare-cards" id="compareCards"></div>
+      <p id="compareText" class="verdict"></p>
+    </div>
+  </section>
+</main>
+
+<footer>Данные: Open-Meteo и Wikipedia · бесплатные API</footer>
+<script src="script.js"></script>
+</body>
+</html>
